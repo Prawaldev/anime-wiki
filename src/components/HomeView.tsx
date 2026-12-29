@@ -52,11 +52,6 @@ export default function HomeView({ onAnimeClick, onCharacterClick }: Props) {
 
   return (
     <>
-      <div className="hero">
-        <h1>AniWiki</h1>
-        <p>The open anime encyclopedia</p>
-      </div>
-
       {error && (
         <div className="error-banner">
           <p>{error}</p>

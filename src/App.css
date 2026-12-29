@@ -1,5 +1,33 @@
+@font-face {
+  font-family: 'Brass Mono';
+  src: url('/anime-wiki/BrassMono/BrassMono-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brass Mono';
+  src: url('/anime-wiki/BrassMono/BrassMono-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brass Mono';
+  src: url('/anime-wiki/BrassMono/BrassMono-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brass Mono';
+  src: url('/anime-wiki/BrassMono/BrassMono-BoldItalic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
 * , *::before, *::after { box-sizing: border-box; }
-:root { font-family: Arial, Helvetica, sans-serif; color: #202122; background: #f8f9fa; font-size: 18px; line-height: 1.65; }
+:root { font-family: 'Brass Mono', monospace; color: #202122; background: #f8f9fa; font-size: 18px; line-height: 1.65; }
 body { margin: 0; min-width: 320px; }
 button, input { font: inherit; }
 button { color: inherit; }
@@ -9,7 +37,7 @@ img { display: block; max-width: 100%; }
 
 header { background: #fff; border-bottom: 1px solid #a7d7f9; }
 .header-inner { max-width: 1280px; margin: auto; padding: 14px 26px; display: flex; align-items: center; gap: 24px; }
-.logo { display: flex; align-items: center; gap: 10px; color: #202122; font-family: Georgia, 'Times New Roman', serif; font-size: 1.55rem; white-space: nowrap; }
+.logo { display: flex; align-items: center; gap: 10px; color: #202122; font-size: 1.55rem; white-space: nowrap; }
 .logo:hover { text-decoration: none; }
 .logo-icon { width: 34px; height: 34px; object-fit: contain; }
 .search-form { display: flex; max-width: 560px; flex: 1; margin-left: auto; }
@@ -23,10 +51,10 @@ main { max-width: 1280px; min-height: 70vh; margin: 0 auto; padding: 26px; backg
 .view { display: none; }
 .view.active { display: block; }
 .hero { padding: 6px 0 20px; border-bottom: 1px solid #a7d7f9; margin-bottom: 24px; }
-.hero h1, .detail-info h1 { margin: 0; color: #202122; font: 400 2rem/1.25 Georgia, 'Times New Roman', serif; }
+.hero h1, .detail-info h1 { margin: 0; color: #202122; font-size: 2rem; font-weight: 400; line-height: 1.25; }
 .hero p { margin: 5px 0 0; color: #54595d; }
 section { margin-top: 28px; }
-section h2, main > h2 { margin: 0 0 14px; padding-bottom: 5px; border-bottom: 1px solid #a7d7f9; color: #202122; font: 400 1.5rem/1.35 Georgia, 'Times New Roman', serif; }
+section h2, main > h2 { margin: 0 0 14px; padding-bottom: 5px; border-bottom: 1px solid #a7d7f9; color: #202122; font-size: 1.5rem; font-weight: 400; line-height: 1.35; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
 .card { border: 1px solid #c8ccd1; background: #fff; cursor: pointer; overflow: hidden; }
 .card:hover { border-color: #72777d; background: #f8f9fa; }
@@ -87,7 +115,7 @@ section h2, main > h2 { margin: 0 0 14px; padding-bottom: 5px; border-bottom: 1p
 .error-popup { width: 100%; max-width: 540px; padding: 22px; border: 1px solid #72777d; background: #fff; }
 .error-popup-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .error-popup-icon { color: #b32424; font-size: 1.5rem; }
-.error-popup-header h3 { margin: 0; font: 400 1.45rem Georgia, 'Times New Roman', serif; }
+.error-popup-header h3 { margin: 0; font-size: 1.45rem; font-weight: 400; }
 .error-popup-provider, .error-popup-msg, .error-popup-hint { margin: 8px 0; }
 .error-popup-code { padding: 10px; border: 1px solid #c8ccd1; background: #f8f9fa; overflow-wrap: anywhere; }
 .error-popup-actions, .error-popup-alt-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
