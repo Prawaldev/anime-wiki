@@ -3,30 +3,68 @@ import type { Anime, Character, AnimeCharacter, Recommendation, Picture } from '
 import { anilistSearchAnime, anilistTrending, anilistGetAnime, anilistGetAnimeCharacters, anilistSearchByMalId, anilistGetPictures, anilistRecommendations } from './anilist'
 import { kitsuSearchAnime, kitsuTrending, kitsuGetAnime } from './kitsu'
 
-const BASE = 'https://api.jikan.moe/v4'
+// The public Jikan API was discontinued in October 2026. Tenrai keeps the
+// Jikan v4 response schema and supports the endpoints used by this app.
+const BASE = 'https://api.tenrai.org/v1'
 const MIN_INTERVAL = 1100
+const REQUEST_TIMEOUT = 15000
+let requestQueue: Promise<void> = Promise.resolve()
 let lastRequest = 0
 
+function wait(ms: number) {
+  return new Promise<void>(resolve => setTimeout(resolve, ms))
+}
+
+// Serialize all Jikan calls. A timestamp-only throttle allows simultaneous
+// callers to pass through together when they all calculate the same delay.
 async function throttle() {
-  const now = Date.now()
-  const wait = Math.max(0, MIN_INTERVAL - (now - lastRequest))
-  await new Promise(r => setTimeout(r, wait))
-  lastRequest = Date.now()
+  const previous = requestQueue
+  let release!: () => void
+  requestQueue = new Promise<void>(resolve => { release = resolve })
+  await previous
+  try {
+    const delay = Math.max(0, MIN_INTERVAL - (Date.now() - lastRequest))
+    if (delay > 0) await wait(delay)
+    lastRequest = Date.now()
+  } finally {
+    release()
+  }
 }
 
 async function jikan<T>(endpoint: string): Promise<T> {
-  for (let attempt = 0; attempt < 3; attempt++) {
+  let lastError = 'Jikan API request failed.'
+  for (let attempt = 0; attempt < 4; attempt++) {
     await throttle()
-    const res = await fetch(`${BASE}${endpoint}`)
-    if (res.ok) return res.json()
-    if (res.status === 429 && attempt < 2) {
-      await new Promise(r => setTimeout(r, 3000 * (attempt + 1)))
-      continue
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT)
+    try {
+      const res = await fetch(`${BASE}${endpoint}`, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      })
+      if (res.ok) return await res.json() as T
+
+      lastError = `Jikan-compatible API error: ${res.status}`
+      const retryable = res.status === 408 || res.status === 425 || res.status === 429 || res.status >= 500
+      if (!retryable || attempt === 3) throw new Error(lastError)
+
+      const retryAfter = Number(res.headers.get('Retry-After'))
+      const backoff = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : Math.min(1000 * (2 ** attempt), 8000)
+      await wait(backoff)
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith('Jikan-compatible API error:')) throw error
+      lastError = error instanceof Error && error.name === 'AbortError'
+        ? 'Jikan-compatible API request timed out.'
+        : `Jikan-compatible API network error: ${error instanceof Error ? error.message : 'request failed'}`
+      if (attempt === 3) throw new Error(lastError)
+      await wait(Math.min(1000 * (2 ** attempt), 8000))
+    } finally {
+      clearTimeout(timeout)
     }
-    // Preserve the Jikan error message exactly (e.g. "Jikan API error: 504")
-    throw new Error(`Jikan API error: ${res.status}`)
   }
-  throw new Error('Rate limit exceeded')
+  throw new Error(lastError)
 }
 
 let randomCharCache: { data: Character; ts: number } | null = null

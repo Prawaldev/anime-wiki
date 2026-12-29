@@ -22,8 +22,12 @@ interface KitsuAnime {
 }
 
 interface KitsuResponse {
-  data: KitsuAnime[]
+  data: KitsuAnime[] | KitsuAnime
   links?: { next: string | null; last: string | null }
+}
+
+function asAnimeList(data: KitsuResponse['data']): KitsuAnime[] {
+  return Array.isArray(data) ? data : [data]
 }
 
 async function kitsuGet<T>(endpoint: string): Promise<T> {
@@ -83,17 +87,17 @@ export async function kitsuSearchAnime({ query, limit = 20 }: KitsuSearchArgs): 
   const res = await kitsuGet<KitsuResponse>(
     `/anime?filter[text]=${encodeURIComponent(query)}&page[limit]=${limit}&sort=-user_count`,
   )
-  return (res.data || []).map(toAnime)
+  return asAnimeList(res.data || []).map(toAnime)
 }
 
 export async function kitsuTrending(limit = 12): Promise<Anime[]> {
   const res = await kitsuGet<KitsuResponse>(`/trending/anime?page[limit]=${limit}`)
-  return (res.data || []).map(toAnime)
+  return asAnimeList(res.data || []).map(toAnime)
 }
 
 export async function kitsuGetAnime(id: number): Promise<Anime | null> {
   const res = await kitsuGet<KitsuResponse>(`/anime/${id}`)
-  const item = res.data?.[0]
+  const item = Array.isArray(res.data) ? res.data[0] : res.data
   if (!item) return null
   return toAnime(item)
 }

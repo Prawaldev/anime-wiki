@@ -18,7 +18,7 @@ export default function Header({ onSearch, onHome }: Props) {
     <header>
       <div className="header-inner">
         <a href="/" className="logo" onClick={onHome}>
-          <img src={import.meta.env.BASE_URL + "favicon-32x32.png"} alt="" className="logo-icon" />
+          <img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" className="logo-icon" />
           AniWiki
         </a>
         <form className="search-form" onSubmit={handleSubmit}>

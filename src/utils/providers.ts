@@ -19,7 +19,7 @@ export interface ApiProviderMeta {
 }
 
 export const API_PROVIDERS: ApiProviderMeta[] = [
-  { id: 'jikan', label: 'Jikan (MyAnimeList)', description: 'Full Jikan v4 — anime, characters, voice actors, recommendations & pictures. Currently may be down (504).' },
+  { id: 'jikan', label: 'Jikan-compatible (Tenrai)', description: 'Tenrai serves MyAnimeList data in the Jikan v4 format; the original public Jikan API has closed.' },
   { id: 'anilist', label: 'AniList', description: 'AniList GraphQL — anime search, trending & details via MAL ids.' },
   { id: 'kitsu', label: 'Kitsu', description: 'Kitsu API — anime search, trending & details.' },
 ]
