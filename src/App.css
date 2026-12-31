@@ -1,27 +1,27 @@
 @font-face {
   font-family: 'Brass Mono';
-  src: url('/anime-wiki/BrassMono/BrassMono-Regular.ttf') format('truetype');
+  src: url('/BrassMono/BrassMono-Regular.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Brass Mono';
-  src: url('/anime-wiki/BrassMono/BrassMono-Bold.ttf') format('truetype');
+  src: url('/BrassMono/BrassMono-Bold.ttf') format('truetype');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: 'Brass Mono';
-  src: url('/anime-wiki/BrassMono/BrassMono-Italic.ttf') format('truetype');
+  src: url('/BrassMono/BrassMono-Italic.ttf') format('truetype');
   font-style: italic;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Brass Mono';
-  src: url('/anime-wiki/BrassMono/BrassMono-BoldItalic.ttf') format('truetype');
+  src: url('/BrassMono/BrassMono-BoldItalic.ttf') format('truetype');
   font-style: italic;
   font-weight: 700;
   font-display: swap;
