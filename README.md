@@ -1,6 +1,6 @@
 # <img src="public/favicon.svg" width="28" style="vertical-align: middle;"> Anime Wiki
 
- Currently the site is facing error ["status": 504],A Wikipedia-style anime encyclopedia built with **React, Vite, and TypeScript**.  
+A Wikipedia-style anime encyclopedia. 
 Browse trending anime, search characters and series, and explore detailed info including voice actors with Wikipedia-powered bios.
 
 ---
@@ -31,7 +31,7 @@ Browse trending anime, search characters and series, and explore detailed info i
 | **Bundler** | Vite 6 |
 | **Routing** | Custom state-based SPA views |
 | **HTTP** | Native `fetch` with throttle + retry |
-| **APIs** | Jikan v4 (MyAnimeList), Wikipedia REST API |
+| **APIs** | Jikan v4 (MyAnimeList), SeiyuBase |
 | **Font** | Ubuntu Mono (Google Fonts) |
 | **Styling** | Plain CSS (single stylesheet) |
 
@@ -40,7 +40,7 @@ Browse trending anime, search characters and series, and explore detailed info i
 ## APIs Used
 
 - **Jikan API v4** — All anime and character data (trending, search, detail, pictures, recommendations, voice actors)
-- **Wikipedia REST API** — Voice actor biography summaries
+- **SeiyuBase** — Voice actor biography summaries
 
 ---
 
