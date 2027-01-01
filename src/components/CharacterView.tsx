@@ -5,6 +5,7 @@ import { useProviderVersion } from '../utils/useProvider'
 import { getSeiyuuSummary } from '../utils/seiyuubase'
 import { stripHtml } from '../utils/helpers'
 import Loader from './Loader'
+import BioContent from './BioContent'
 
 interface VASeiyuu {
   name: string
@@ -177,7 +178,7 @@ export default function CharacterView({ id, onBack, onAnimeClick }: Props) {
                 {vaSeiyuu[i]?.loading && <p className="va-wiki-loading">Loading SeiyuuBase data...</p>}
                 {vaSeiyuu[i]?.description && !vaSeiyuu[i]?.loading && (
                   <div className="va-wiki">
-                    <p>{vaSeiyuu[i].description!.slice(0, 600)}{vaSeiyuu[i].description!.length > 600 ? '...' : ''}</p>
+                  <p><BioContent description={`${vaSeiyuu[i].description!.slice(0, 600)}${vaSeiyuu[i].description!.length > 600 ? '...' : ''}`} /></p>
                     {vaSeiyuu[i].url && (
                       <a href={vaSeiyuu[i].url!} target="_blank" rel="noopener noreferrer" className="va-wiki-link">
                         Read more on SeiyuuBase &rarr;
